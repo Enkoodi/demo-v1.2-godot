@@ -1,0 +1,12 @@
+class_name Teleporter
+extends Interactable
+
+#调用场景传送
+
+
+@export_file("*.tscn") var path: String
+@export var entry_point: String
+
+func interact() -> void:
+	super()
+	Game.change_scene(path, {entry_point = entry_point})

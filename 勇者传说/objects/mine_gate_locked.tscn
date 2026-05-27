@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d11d7iv742u1r"]
+
+[ext_resource type="Script" path="res://objects/locked_mine_gate.gd" id="1_sdgbr"]
+[ext_resource type="Texture2D" uid="uid://ck224dapmo7g0" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/mine_gate_locked3.png" id="2_sdgbr"]
+[ext_resource type="Texture2D" uid="uid://c3tj8m2m5iqty" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/Buildings.png" id="3_buildings"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3upqc"]
+size = Vector2(57, 76.5)
+
+[node name="mine_gate_locked" type="Area2D" unique_id=1918873991]
+script = ExtResource("1_sdgbr")
+path = "uid://dl3xp8gyci7nv"
+entry_point = "EntryPoint2"
+
+[node name="LockedVisual" type="Sprite2D" parent="." unique_id=503949481]
+position = Vector2(-20, -53)
+scale = Vector2(0.11975096, 0.11975097)
+texture = ExtResource("2_sdgbr")
+region_enabled = true
+region_rect = Rect2(0, 74, 1024, 1218)
+
+[node name="UnlockedVisual" type="Sprite2D" parent="." unique_id=503949482]
+visible = false
+position = Vector2(-19, -52)
+texture = ExtResource("3_buildings")
+region_enabled = true
+region_rect = Rect2(272, 208, 129, 161)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=941100849]
+position = Vector2(-21.5, -42.75)
+shape = SubResource("RectangleShape2D_3upqc")

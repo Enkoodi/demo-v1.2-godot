@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bcslqxvyuym64"]
+
+[ext_resource type="Theme" uid="uid://byec4ght23c4k" path="res://ui/main_theme.tres" id="1_by0rh"]
+[ext_resource type="PackedScene" uid="uid://qwaw58kfrt5a" path="res://ui/volume_slider.tscn" id="1_qfm4t"]
+[ext_resource type="Script" uid="uid://b64hrleryfwhr" path="res://ui/pause_screen.gd" id="2_717gb"]
+
+[node name="PauseScreen" type="Control" unique_id=89337830]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_by0rh")
+script = ExtResource("2_717gb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=952190808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="V" type="VBoxContainer" parent="." unique_id=1115633717]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="V" unique_id=1072059876]
+layout_mode = 2
+text = "暂停"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioSetting" type="PanelContainer" parent="V" unique_id=1511970176]
+layout_mode = 2
+
+[node name="G" type="GridContainer" parent="V/AudioSetting" unique_id=101936853]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Label" type="Label" parent="V/AudioSetting/G" unique_id=373649842]
+layout_mode = 2
+text = "主音量"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VolumeSlider" parent="V/AudioSetting/G" unique_id=1005742678 instance=ExtResource("1_qfm4t")]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="V/AudioSetting/G" unique_id=1058629805]
+layout_mode = 2
+text = "音乐"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VolumeSlider2" parent="V/AudioSetting/G" unique_id=1541109844 instance=ExtResource("1_qfm4t")]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+bus = &"BGM"
+
+[node name="Label3" type="Label" parent="V/AudioSetting/G" unique_id=824446929]
+layout_mode = 2
+text = "音效"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VolumeSlider3" parent="V/AudioSetting/G" unique_id=1167718528 instance=ExtResource("1_qfm4t")]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+bus = &"SFX"
+
+[node name="Actions" type="PanelContainer" parent="V" unique_id=1724714209]
+layout_mode = 2
+
+[node name="H" type="HBoxContainer" parent="V/Actions" unique_id=1264845534]
+layout_mode = 2
+alignment = 1
+
+[node name="Resume" type="Button" parent="V/Actions/H" unique_id=894543869]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "继续游戏"
+
+[node name="Quit" type="Button" parent="V/Actions/H" unique_id=1869586849]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "返回主页"
+
+[connection signal="pressed" from="V/Actions/H/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="V/Actions/H/Quit" to="." method="_on_quit_pressed"]

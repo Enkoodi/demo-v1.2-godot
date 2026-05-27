@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" uid="uid://dctpskl67pow4" path="res://assets/tiles2.tres" id="1"]
+[ext_resource type="Script" path="res://objects/treasure_chest.gd" id="2"]
+[ext_resource type="Script" path="res://classes/Hurtbox.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 16)
+
+[node name="TreasureChest" type="Node2D"]
+script = ExtResource("2")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("1")
+
+[node name="locked" type="TileMapLayer" parent="TileMap"]
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 1, 0, 18, 0, 17, 0, 0, 0)
+tile_set = ExtResource("1")
+
+[node name="opened" type="TileMapLayer" parent="TileMap"]
+visible = false
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 1, 0, 20, 0, 17, 0, 0, 0)
+tile_set = ExtResource("1")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(8, -8)
+shape = SubResource("RectangleShape2D_1")
+
+[connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]

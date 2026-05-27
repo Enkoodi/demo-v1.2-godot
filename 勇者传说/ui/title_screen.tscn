@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://cd4vge7sp1cbh"]
+
+[ext_resource type="FontFile" uid="uid://bxxf6sna5ju6l" path="res://assets/SmileySans-Oblique.otf" id="1_7xhpk"]
+[ext_resource type="Theme" uid="uid://byec4ght23c4k" path="res://ui/main_theme.tres" id="1_bor1v"]
+[ext_resource type="Script" uid="uid://bot6wxtqf4oks" path="res://ui/title_screen.gd" id="2_qer0c"]
+[ext_resource type="Texture2D" uid="uid://6ckx5gy53yy1" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Background/Background.png" id="3_rg5jq"]
+[ext_resource type="Texture2D" uid="uid://bmx7wpj6sxfs3" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Trees/Background.png" id="4_jprmh"]
+
+[sub_resource type="Animation" id="Animation_rg5jq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("V:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(296, 72)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Graphics/Background/Sky:scroll_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Graphics/Background/Hills:scroll_offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-240, 8)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Graphics/Background/Tree:scroll_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-432, 8)]
+}
+
+[sub_resource type="Animation" id="Animation_l1ku3"]
+resource_name = "Waiting"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Graphics/Background/Sky:scroll_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-96, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Graphics/Background/Hills:scroll_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-240, 8), Vector2(-374.4, 8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath("Graphics/Background/Tree:scroll_offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-240, 8), Vector2(-432, 8)]
+}
+
+[sub_resource type="Animation" id="Animation_jprmh"]
+resource_name = "enter"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("V:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.50000006, 1),
+"update": 0,
+"values": [Vector2(392, 72), Vector2(296, 72)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rakse"]
+_data = {
+&"RESET": SubResource("Animation_rg5jq"),
+&"Waiting": SubResource("Animation_l1ku3"),
+&"enter": SubResource("Animation_jprmh")
+}
+
+[node name="TitleScreen" type="Control" unique_id=287128499]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bor1v")
+script = ExtResource("2_qer0c")
+
+[node name="Graphics" type="Node2D" parent="." unique_id=1501167332]
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Node2D" parent="Graphics" unique_id=612593182]
+position = Vector2(240, 40)
+metadata/_edit_group_ = true
+
+[node name="Sky" type="Parallax2D" parent="Graphics/Background" unique_id=1713852080]
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(-7, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Graphics/Background/Sky" unique_id=833975685]
+position = Vector2(1, -38)
+texture = ExtResource("3_rg5jq")
+centered = false
+
+[node name="Hills" type="Parallax2D" parent="Graphics/Background" unique_id=1628458261]
+scroll_scale = Vector2(0.5, 0.05)
+scroll_offset = Vector2(-240, 8)
+repeat_size = Vector2(384, 0)
+autoscroll = Vector2(-10, 0)
+repeat_times = 2
+
+[node name="hill1" type="Sprite2D" parent="Graphics/Background/Hills" unique_id=1624891858]
+texture = ExtResource("4_jprmh")
+centered = false
+region_enabled = true
+region_rect = Rect2(800, 0, 96, 256)
+
+[node name="hill2" type="Sprite2D" parent="Graphics/Background/Hills" unique_id=1715734584]
+position = Vector2(96, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+region_enabled = true
+region_rect = Rect2(800, 0, 96, 256)
+
+[node name="hill3" type="Sprite2D" parent="Graphics/Background/Hills" unique_id=788054947]
+position = Vector2(192, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+region_enabled = true
+region_rect = Rect2(800, 0, 96, 256)
+
+[node name="hill4" type="Sprite2D" parent="Graphics/Background/Hills" unique_id=2055505248]
+position = Vector2(288, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+region_enabled = true
+region_rect = Rect2(800, 0, 96, 256)
+
+[node name="Label" type="Label" parent="Graphics/Background" unique_id=1616472781]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = -8.0
+offset_right = 26.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7420157, 0.107859485, 0.0430801, 1)
+theme_override_colors/font_shadow_color = Color(0.17906606, 0.029238345, 0.029238345, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("1_7xhpk")
+theme_override_font_sizes/font_size = 48
+text = "勇者传说"
+horizontal_alignment = 1
+
+[node name="Tree" type="Parallax2D" parent="Graphics/Background" unique_id=415850684]
+scroll_scale = Vector2(0.7, 0.3)
+scroll_offset = Vector2(-432, 8)
+repeat_size = Vector2(384, 0)
+autoscroll = Vector2(-15, 0)
+repeat_times = 2
+
+[node name="tree1" type="Sprite2D" parent="Graphics/Background/Tree" unique_id=2057601538]
+texture = ExtResource("4_jprmh")
+centered = false
+offset = Vector2(0, 30)
+region_enabled = true
+region_rect = Rect2(112, 0, 96, 256)
+
+[node name="tree2" type="Sprite2D" parent="Graphics/Background/Tree" unique_id=476455612]
+position = Vector2(96, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+offset = Vector2(0, 30)
+region_enabled = true
+region_rect = Rect2(112, 0, 96, 256)
+
+[node name="tree3" type="Sprite2D" parent="Graphics/Background/Tree" unique_id=1059928036]
+position = Vector2(192, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+offset = Vector2(0, 30)
+region_enabled = true
+region_rect = Rect2(112, 0, 96, 256)
+
+[node name="tree4" type="Sprite2D" parent="Graphics/Background/Tree" unique_id=870640858]
+position = Vector2(288, 0)
+texture = ExtResource("4_jprmh")
+centered = false
+offset = Vector2(0, 30)
+region_enabled = true
+region_rect = Rect2(112, 0, 96, 256)
+
+[node name="V" type="VBoxContainer" parent="." unique_id=1070010550]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -36.0
+offset_right = -16.0
+offset_bottom = 65.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="NewGame" type="Button" parent="V" unique_id=1951806797]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7xhpk")
+text = "新的故事"
+
+[node name="LoadGame" type="Button" parent="V" unique_id=237567724]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7xhpk")
+text = "旧的回忆"
+
+[node name="ExitGame" type="Button" parent="V" unique_id=1272311412]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_7xhpk")
+text = "离开游戏"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=411842173]
+libraries/ = SubResource("AnimationLibrary_rakse")
+autoplay = &"enter"
+
+[connection signal="pressed" from="V/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="V/LoadGame" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="V/ExitGame" to="." method="_on_exit_game_pressed"]

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://line_transition_001"]
+
+[ext_resource type="Script" uid="uid://line_transition_script" path="res://classes/LineTransition.gd" id="1"]
+
+[node name="LineTransition" type="Area2D"]
+script = ExtResource("1")
+region_position = Vector2(0, 0)
+region_size = Vector2(10, 10)

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://lraguo1f23tx"]
+
+[ext_resource type="AudioStream" uid="uid://fq5lsqophwuu" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/07_human_atk_sword_1.wav" id="1_8srb7"]
+[ext_resource type="Script" uid="uid://c0mokajrlvjmq" path="res://globals/sound_manager.gd" id="1_tfwxo"]
+[ext_resource type="AudioStream" uid="uid://bm1vqm2gwjlkp" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/12_human_jump_1.wav" id="2_tfwxo"]
+[ext_resource type="AudioStream" uid="uid://dn7l83ia5jr30" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/07_human_atk_sword_2.wav" id="3_pf7bt"]
+[ext_resource type="AudioStream" uid="uid://ceuq2na2mvlqv" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/07_human_atk_sword_3.wav" id="4_d23r7"]
+[ext_resource type="AudioStream" uid="uid://pch2a1sm1ym8" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/impactGlass_heavy_000.ogg" id="4_yqr7p"]
+[ext_resource type="AudioStream" uid="uid://c0rlwkr4ccqtt" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/impactGlass_light_001.ogg" id="5_yqr7p"]
+[ext_resource type="AudioStream" uid="uid://b7lddyyfqvnt6" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/12_human_jump_2.wav" id="6_am1vo"]
+[ext_resource type="AudioStream" uid="uid://u08pvo5m4k34" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/15_human_dash_1.wav" id="6_d23r7"]
+[ext_resource type="AudioStream" uid="uid://ck7e6ooiayv0t" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/footstep_grass_001.ogg" id="6_r2462"]
+[ext_resource type="AudioStream" uid="uid://cbh56runvxhtw" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/impactWood_medium_003.ogg" id="7_nkb21"]
+[ext_resource type="AudioStream" uid="uid://3p6sp48a453q" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/impactBell_heavy_000.ogg" id="8_h0gmd"]
+[ext_resource type="AudioStream" uid="uid://fv8c8nx1squx" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/26_sword_hit_3.wav" id="10_7yfr0"]
+[ext_resource type="AudioStream" uid="uid://2cnxv6pnb43v" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/into_river.wav" id="14_jmfhx"]
+[ext_resource type="AudioStream" uid="uid://v775nm1rb5xe" path="res://assets/tutorial-assets/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/sfx/move_river.wav" id="15_2ov7n"]
+
+[node name="SoundManager" type="Node" unique_id=797328880]
+process_mode = 3
+script = ExtResource("1_tfwxo")
+
+[node name="SFX" type="Node" parent="." unique_id=790159546]
+
+[node name="Attack" type="AudioStreamPlayer" parent="SFX" unique_id=477600279]
+stream = ExtResource("1_8srb7")
+bus = &"SFX"
+
+[node name="Attack2" type="AudioStreamPlayer" parent="SFX" unique_id=1104955087]
+stream = ExtResource("3_pf7bt")
+bus = &"SFX"
+
+[node name="Attack3" type="AudioStreamPlayer" parent="SFX" unique_id=159798015]
+stream = ExtResource("4_d23r7")
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX" unique_id=1817785095]
+stream = ExtResource("2_tfwxo")
+bus = &"SFX"
+
+[node name="Jump2" type="AudioStreamPlayer" parent="SFX" unique_id=1025174415]
+stream = ExtResource("6_am1vo")
+bus = &"SFX"
+
+[node name="Landing" type="AudioStreamPlayer" parent="SFX" unique_id=500693154]
+stream = ExtResource("6_r2462")
+bus = &"SFX"
+
+[node name="Slide" type="AudioStreamPlayer" parent="SFX" unique_id=644132798]
+stream = ExtResource("6_d23r7")
+bus = &"SFX"
+
+[node name="PlayerHurt" type="AudioStreamPlayer" parent="SFX" unique_id=1541778592]
+stream = ExtResource("7_nkb21")
+bus = &"SFX"
+
+[node name="BoarHurt" type="AudioStreamPlayer" parent="SFX" unique_id=191231342]
+stream = ExtResource("10_7yfr0")
+bus = &"SFX"
+
+[node name="Save" type="AudioStreamPlayer" parent="SFX" unique_id=1668793488]
+stream = ExtResource("8_h0gmd")
+bus = &"SFX"
+
+[node name="UIPress" type="AudioStreamPlayer" parent="SFX" unique_id=1894372807]
+stream = ExtResource("4_yqr7p")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="UIFocus" type="AudioStreamPlayer" parent="SFX" unique_id=1770267104]
+stream = ExtResource("5_yqr7p")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="into_river" type="AudioStreamPlayer" parent="SFX" unique_id=1779199477]
+stream = ExtResource("14_jmfhx")
+
+[node name="move_river" type="AudioStreamPlayer" parent="SFX" unique_id=1472128687]
+stream = ExtResource("15_2ov7n")
+volume_db = -13.311
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=502209445]
+bus = &"BGM"
